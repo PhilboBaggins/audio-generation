@@ -58,9 +58,25 @@ all: $(ALL)
 	echo "" >> $@
 	echo "![Waveform]($*-waveform.png)" >> $@
 
-%.pdf: %.md
-	#pandoc -V geometry:margin=10mm $< -o $@
-	pandoc $< -o $@
+# %.pdf: %.md
+# 	#pandoc -V geometry:margin=10mm $< -o $@
+# 	pandoc $< -o $@
+
+%.typ: %.wav %-spectrogram.png %-waveform.png %.mp3 %.ogg
+	echo "#import \"template.typ\" : *" > $@
+	echo "#audio-sample-info(" >> $@
+	echo "    name: \"$*\"," >> $@
+	echo "    wave-shape: \"$$(echo $(*F) | cut -d'-' -f1)\"," >> $@
+	echo "    frequency: $$(echo $(*F) | cut -d'-' -f2)," >> $@
+	echo "    duration: \"${AUDIO_SECONDS} seconds\"," >> $@
+	echo "    audio-rate: ${AUDIO_RATE}," >> $@
+	echo "    wav-size: \"$$(stat -c%s $*.wav | numfmt --to=iec)\"," >> $@
+	echo "    mp3-size: \"$$(stat -c%s $*.mp3 | numfmt --to=iec)\"," >> $@
+	echo "    ogg-size: \"$$(stat -c%s $*.ogg | numfmt --to=iec)\"," >> $@
+	echo ")" >> $@
+
+%.pdf: %.typ template.typ
+	typst compile $< $@
 
 clean:
 	rm -f $(ALL)

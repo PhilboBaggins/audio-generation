@@ -5,6 +5,7 @@ saw-*.pdf
 saw-*.wav
 saw-*-spectrogram.png
 saw-*-waveform.png
+saw-*.typ
 sine-*.md
 sine-*.mp3
 sine-*.ogg
@@ -12,3 +13,4 @@ sine-*.pdf
 sine-*.wav
 sine-*-spectrogram.png
 sine-*-waveform.png
+sine-*.typ
